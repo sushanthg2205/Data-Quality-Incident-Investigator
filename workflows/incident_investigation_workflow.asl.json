@@ -1,0 +1,60 @@
+
+{
+  "Comment": "Data Quality Incident Investigation Workflow",
+  "StartAt": "InvestigateIncident",
+  "States": {
+    "InvestigateIncident": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${IncidentInvestigatorFunctionArn}",
+        "Payload.$": "$"
+      },
+      "ResultSelector": {
+        "statusCode.$": "$.Payload.statusCode",
+        "body.$": "$.Payload.body"
+      },
+      "ResultPath": "$.lambda_result",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.workflow_error",
+          "Next": "WorkflowFailed"
+        }
+      ],
+      "Next": "CheckInvestigationStatus"
+    },
+    "CheckInvestigationStatus": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.lambda_result.statusCode",
+          "NumericEquals": 200,
+          "Next": "InvestigationSucceeded"
+        }
+      ],
+      "Default": "WorkflowFailed"
+    },
+    "InvestigationSucceeded": {
+      "Type": "Succeed"
+    },
+    "WorkflowFailed": {
+      "Type": "Fail",
+      "Error": "IncidentInvestigationFailed",
+      "Cause": "The incident investigation workflow failed."
+    }
+  }
+}
