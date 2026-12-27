@@ -725,6 +725,26 @@ Do not commit your actual `.env` file or AWS credentials.
 \- Implement production alerting and monitoring.
 
 
+## Project Screenshots
+
+### 1. Dashboard Overview
+![Dashboard Overview](screenshots/01-dashboard-overview.webp)
+
+### 2. Dataset Quality Summary
+![Dataset Quality Summary](screenshots/02-dataset-quality.webp)
+
+### 3. Incident Severity Analysis
+![Incident Severity Analysis](screenshots/03-incident-severity.webp)
+
+### 4. Incident Investigation Explorer
+![Incident Investigation Explorer](screenshots/04-incident-explorer.webp)
+
+### 5. Root Cause and Recommendations
+![Root Cause and Recommendations](screenshots/05-root-cause-investigation.webp)
+
+### 6. Automated Test Results
+![Automated Test Results](screenshots/06-test-results.webp)
+
 
 \## Author
 
